@@ -1,10 +1,10 @@
 <div align="center">
 
-# Wenrouhu Design
+# Hiccai Title Pic
 
 ### 把标题、产品和品牌气质，做成一张真正能定调的提案封面。
 
-一个为 **Codex** 打造的商业封面生成 Skill。给出必须原样保留的主标题，以及品牌、产品或营销主题，<br>
+一个商业封面生成 Skill（基于 wenrouhu-design 融合 perceptual-protocols 感知层而成）。给出必须原样保留的主标题，以及品牌、产品或营销主题，<br>
 它会统一设计主体、构图、字体、色彩与光线，直接生成 **1920 × 1080 PNG 商业 Key Visual / PPT 封面**。
 
 [![Codex Skill](https://img.shields.io/badge/Codex-Skill-111111?style=for-the-badge)](#安装)
@@ -13,11 +13,9 @@
 
 </div>
 
-![Wenrouhu Design — NIKE 玩心上场](./examples/NIKE玩心上场2026潮流运动营销手册-cover.png)
-
 ## 它不是给背景图加一个标题
 
-`wenrouhu-design` 会先找到品牌或产品最有识别度的视觉特征，再把它变成整张画面的核心装置。
+`hiccai-title-pic` 会先找到品牌或产品最有识别度的视觉特征，再把它变成整张画面的核心装置。
 
 标题不是最后贴上去的标签，而是从一开始就与主体、空间、光线和景深共同设计。最终画面更接近真正的商业主视觉，而不是一张套好版式的 PPT 模板：
 
@@ -25,53 +23,6 @@
 - 广告 campaign 的 Key Visual
 - 产品上市或联名方案封面
 - 营销提案的第一张“定调页”
-
-## 作品画廊
-
-所有案例均由本 Skill 的视觉系统生成，并统一输出为 1920 × 1080 PNG。
-
-<table>
-  <tr>
-    <td width="50%">
-      <img src="./examples/可口可乐26年夏季营销手册-cover-v2.png" alt="可口可乐 26 年夏季营销手册 v2">
-      <br><sub><b>可口可乐｜26 年夏季营销手册 · V2</b></sub>
-    </td>
-    <td width="50%">
-      <img src="./examples/SPALDING热力开场2026篮球营销手册-cover.png" alt="SPALDING 热力开场 2026 篮球营销手册">
-      <br><sub><b>SPALDING｜热力开场 2026</b></sub>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%">
-      <img src="./examples/XiaomiSU7驭风热境2026性能营销手册-cover.png" alt="Xiaomi SU7 驭风热境 2026 性能营销手册">
-      <br><sub><b>Xiaomi SU7｜驭风热境 2026</b></sub>
-    </td>
-    <td width="50%">
-      <img src="./examples/adidas花开主场2026球衣营销手册-cover.png" alt="adidas 花开主场 2026 球衣营销手册">
-      <br><sub><b>adidas｜花开主场 2026</b></sub>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%">
-      <img src="./examples/POP-MART-x-CRYBABY联名营销手册-cover.png" alt="POP MART x CRYBABY 联名营销手册">
-      <br><sub><b>POP MART × CRYBABY｜联名营销手册</b></sub>
-    </td>
-    <td width="50%">
-      <img src="./examples/POPMART26年夏季营销手册-cover.png" alt="POP MART 26 年夏季营销手册">
-      <br><sub><b>POP MART｜26 年夏季营销手册</b></sub>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%">
-      <img src="./examples/Nike-BTS世界巡演专属联名-cover.png" alt="Nike BTS 世界巡演专属联名">
-      <br><sub><b>Nike × BTS｜世界巡演专属联名</b></sub>
-    </td>
-    <td width="50%">
-      <img src="./examples/可口可乐26年夏季营销手册-cover.png" alt="可口可乐 26 年夏季营销手册">
-      <br><sub><b>可口可乐｜26 年夏季营销手册 · V1</b></sub>
-    </td>
-  </tr>
-</table>
 
 ## 它会做什么
 
@@ -115,33 +66,25 @@
 
 ## 安装
 
-使用 [skills](https://github.com/vercel-labs/skills) 安装：
+克隆到 Agent 的 Skills 目录即可：
 
 ```bash
-npx skills add hu15998866524-dev/wenrouhu-design --yes --global
+git clone https://github.com/laixi969-coder/hiccai-title-pic.git \
+  ~/.workbuddy/skills/hiccai-title-pic
 ```
-
-安装完成后，重新打开 Codex 或开始一个新任务。
 
 图片标准化脚本使用 Pillow。首次安装时再执行：
 
 ```bash
-python3 -m pip install -r ~/.codex/skills/wenrouhu-design/requirements.txt
-```
-
-也可以手动克隆到 Codex Skills 目录：
-
-```bash
-git clone https://github.com/hu15998866524-dev/wenrouhu-design.git \
-  ~/.codex/skills/wenrouhu-design
+python3 -m pip install -r requirements.txt
 ```
 
 ## 怎么用
 
-在 Codex 中直接说：
+直接说：
 
 ```text
-使用 $wenrouhu-design
+使用 hiccai-title-pic
 
 主标题：NIKE玩心上场2026潮流运动营销手册
 主题：以潮流足球与玩心文化为核心，做一张年轻、热烈、有速度感的营销提案封面。
@@ -196,19 +139,30 @@ git clone https://github.com/hu15998866524-dev/wenrouhu-design.git \
 
 完整设计规范见 [`references/visual-system.md`](./references/visual-system.md)。
 
+## 感知层（Perceptual Layer）
+
+视觉体系管「怎么做」（procedural），感知层管「应该是什么感觉」（perceptual）。两者合起来才是一个完整的封面。当请求携带感觉意图时，本 Skill 会启用内置的三个协议：
+
+| 协议 | 触发场景 | 做什么 |
+| --- | --- | --- |
+| **mood 摄入** | 提供 mood.md / 情绪板 / 气质描述 | 提取本质、色彩、字体气质、肌理、情绪基调与反参考，映射到设计概念、配色、字体、质感与构图 |
+| **trace 冷读** | 提供一张已有封面/KV，要求匹配其氛围 | 冷读该图，输出可回路由到参考模式的感知简报 |
+| **critique 评估** | 要求对照 brief 评估成片 | 锚定式、双向、可执行的批评，供下一轮迭代决策 |
+
+感知层的优先级：硬合约与标题保真 > 用户明确指令 > mood 简报 > 默认视觉体系。mood 简报永远不会改标题、加 Logo、解锁产品像素或破坏单次生成合约。
+
+完整协议规范见 [`references/perceptual.md`](./references/perceptual.md)。
+
 ## Skill 结构
 
 ```text
-wenrouhu-design/
+hiccai-title-pic/
 ├── SKILL.md
 ├── README.md
-├── agents/
-│   └── openai.yaml
-├── examples/
-│   └── 9 张 1920×1080 案例图
 ├── references/
-│   ├── visual-system.md
-│   └── reference-library.md
+│   ├── visual-system.md      # 视觉体系（procedural）
+│   ├── reference-library.md  # 参考库分流
+│   └── perceptual.md         # 感知层（mood / trace / critique）
 ├── requirements.txt
 └── scripts/
     ├── normalize_cover.py
@@ -226,6 +180,10 @@ wenrouhu-design/
 ## 关于案例与商标
 
 仓库中的品牌案例用于展示 Skill 的概念视觉能力，不代表相关品牌的官方项目、授权合作或商业背书。品牌名称、商标与产品外观的权利归各自权利人所有；将生成结果用于公开或商业场景前，请自行确认素材、肖像与商标授权。
+
+## 致谢
+
+本 Skill 的感知层改编自 [Owl-Listener/perceptual-protocols](https://github.com/Owl-Listener/perceptual-protocols)（MIT License，作者 MC Dean）中的 mood / trace / critique 三个协议，并针对静态商业封面场景做了裁剪与重新设计。
 
 ---
 

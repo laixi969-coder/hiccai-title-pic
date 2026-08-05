@@ -1,15 +1,20 @@
 ---
 name: hiccai-title-pic
-description: 为品牌、产品与营销提案生成商业 Key Visual 风格的 1920×1080 PNG PPT 封面；默认交付一张完整成片，也可在用户明确要求时交付同一视觉母版的文字版与无文字版。适用于商业提案封面、品牌主视觉、产品上市、Campaign、联名企划、营销手册与方案开场页等需求，也支持从官方品牌页面自主挑选真实产品并制作产品封面。必须逐字保留用户提供的主标题，并在同一次图像生成中完成标题、主体、字体、构图与场景的整体设计。
+description: 为品牌、产品与营销提案生成商业 Key Visual 风格的 1920×1080 PNG PPT 封面；默认交付一张完整成片，也可在用户明确要求时交付同一视觉母版的文字版与无文字版。适用于商业提案封面、品牌主视觉、产品上市、Campaign、联名企划、营销手册与方案开场页等需求，也支持从官方品牌页面自主挑选真实产品并制作产品封面。必须逐字保留用户提供的主标题，并在同一次图像生成中完成标题、主体、字体、构图与场景的整体设计。当请求携带感觉意图时（mood.md/情绪板/气质描述/匹配已有封面氛围/对照brief评估），启用内置感知层（mood摄入·trace冷读·critique评估）。
 ---
 
-# Wenrouhu Design
+# Hiccai Title Pic
 
 把用户提供的准确标题与品牌、产品或营销主题，转化为一张可以直接使用的商业
 Key Visual 风格演示封面。按照 [references/visual-system.md](references/visual-system.md)
 中的视觉体系完成设计，并在生成前完整阅读该文件。当用户指向一个参考文件夹、画板或
 参考库而不是单张图片时，再阅读 [references/reference-library.md](references/reference-library.md)
 并先完成参考库分流。
+
+当请求携带「感觉意图」时——用户提供了 mood.md / 情绪板、描述了封面应有的气质、
+要求匹配某张已有封面/KV 的氛围，或要求对照 brief 评估成片——先阅读
+[references/perceptual.md](references/perceptual.md)（mood 摄入 / trace 冷读 / critique
+评估三个协议），再进入正常流程。其余情况跳过该文件。
 
 ## Hard contract
 
@@ -87,6 +92,10 @@ Treat supplied images by role:
 - Hybrid image: both a product-identity reference and a visual-direction reference.
 - Locked product asset: the actual vehicle/product pixels that must remain unchanged while the
   surrounding background, crop, typography, and graphic system are designed around them.
+- Mood brief: a supplied `mood.md`, moodboard, or plain feeling description that defines how the
+  cover should feel. Route it through [references/perceptual.md](references/perceptual.md); it
+  shapes concept, palette, typography character, finish, and composition family, but never the
+  exact title, logo policy, locked product pixels, or one-pass contract.
 
 When the user points to a reference folder or collection, do not treat the whole collection as one
 style reference. Read [references/reference-library.md](references/reference-library.md), resolve
