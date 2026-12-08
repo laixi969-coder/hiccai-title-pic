@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Center-crop an image to 16:9 and save an exact 1920x1080 PNG."""
+"""Center-crop an image and save a PNG (default 1920x1080)."""
 
 from __future__ import annotations
 
@@ -13,11 +13,13 @@ TARGET_SIZE = (1920, 1080)
 
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(
-        description="Center-crop an image to 16:9 and save a 1920x1080 PNG."
-    )
+    parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("input", type=Path, help="Source image path")
     parser.add_argument("output", type=Path, help="Destination .png path")
+    parser.add_argument(
+        "--size", nargs=2, type=int, metavar=("WIDTH", "HEIGHT"),
+        default=TARGET_SIZE, help="Output size in pixels (default: 1920 1080)",
+    )
     parser.add_argument(
         "--force",
         action="store_true",
@@ -26,7 +28,11 @@ def parse_args() -> argparse.Namespace:
     return parser.parse_args()
 
 
-def normalize_cover(source: Path, destination: Path, force: bool = False) -> None:
+def normalize_cover(
+    source: Path, destination: Path, force: bool = False, size: tuple[int, int] = TARGET_SIZE
+) -> None:
+    if min(size) <= 0:
+        raise SystemExit("Width and height must be positive.")
     if not source.is_file():
         raise SystemExit(f"Input image does not exist: {source}")
     if destination.suffix.lower() != ".png":
@@ -45,23 +51,24 @@ def normalize_cover(source: Path, destination: Path, force: bool = False) -> Non
 
         fitted = ImageOps.fit(
             image,
-            TARGET_SIZE,
+            size,
             method=Image.Resampling.LANCZOS,
             centering=(0.5, 0.5),
         )
         fitted.save(destination, format="PNG", optimize=True)
 
     with Image.open(destination) as result:
-        if result.format != "PNG" or result.size != TARGET_SIZE:
+        if result.format != "PNG" or result.size != size:
             raise SystemExit(
-                f"Validation failed: expected PNG {TARGET_SIZE}, got {result.format} {result.size}"
+                f"Validation failed: expected PNG {size}, got {result.format} {result.size}"
             )
 
 
 def main() -> None:
     args = parse_args()
-    normalize_cover(args.input, args.output, args.force)
-    print(f"Saved 1920x1080 PNG: {args.output}")
+    width, height = args.size
+    normalize_cover(args.input, args.output, args.force, (width, height))
+    print(f"Saved {width}x{height} PNG: {args.output}")
 
 
 if __name__ == "__main__":

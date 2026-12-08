@@ -1,7 +1,7 @@
 # Perceptual Layer: Mood · Trace · Critique
 
 Adapted from [Owl-Listener/perceptual-protocols](https://github.com/Owl-Listener/perceptual-protocols)
-(MIT). The main `SKILL.md` plus `visual-system.md` are the **procedural** half of this skill —
+(MIT). The commercial-cover workflow plus `visual-system.md` are the **procedural** half of this skill —
 *how* to build a cover. This file is the **perceptual** half — *how a cover should feel*.
 
 Read this file only when the request carries perceptual intent:

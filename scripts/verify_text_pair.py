@@ -22,17 +22,15 @@ def parse_box(value: str) -> tuple[int, int, int, int]:
         ) from None
     if x < 0 or y < 0 or width <= 0 or height <= 0:
         raise argparse.ArgumentTypeError("box values must use non-negative x/y and positive size")
-    if x + width > TARGET_SIZE[0] or y + height > TARGET_SIZE[1]:
-        raise argparse.ArgumentTypeError("box must stay inside the 1920x1080 canvas")
     return x, y, x + width, y + height
 
 
-def load_png(path: Path) -> Image.Image:
+def load_png(path: Path, size: tuple[int, int] = TARGET_SIZE) -> Image.Image:
     with Image.open(path) as image:
         if image.format != "PNG":
             raise ValueError(f"{path} is not a PNG")
-        if image.size != TARGET_SIZE:
-            raise ValueError(f"{path} is {image.size[0]}x{image.size[1]}, expected 1920x1080")
+        if image.size != size:
+            raise ValueError(f"{path} is {image.size[0]}x{image.size[1]}, expected {size[0]}x{size[1]}")
         return image.convert("RGBA")
 
 
@@ -47,28 +45,32 @@ def main() -> int:
         type=parse_box,
         help="allowed text rectangle as x,y,width,height; repeat as needed",
     )
+    parser.add_argument(
+        "--size", nargs=2, type=int, metavar=("WIDTH", "HEIGHT"),
+        default=TARGET_SIZE, help="Expected size in pixels (default: 1920 1080)",
+    )
     args = parser.parse_args()
+    width, height = args.size
+    if min(width, height) <= 0:
+        parser.error("width and height must be positive")
+    for _, _, right, bottom in args.allow_box:
+        if right > width or bottom > height:
+            parser.error(f"text rectangles must stay inside the {width}x{height} canvas")
 
     try:
-        text_image = load_png(args.text)
-        no_text_image = load_png(args.no_text)
+        text_image = load_png(args.text, (width, height))
+        no_text_image = load_png(args.no_text, (width, height))
     except (FileNotFoundError, OSError, ValueError) as error:
         print(f"Pair validation failed: {error}", file=sys.stderr)
         return 1
 
-    difference = ImageChops.difference(
-        text_image.convert("RGB"), no_text_image.convert("RGB")
-    )
-    allowed_mask = Image.new("L", TARGET_SIZE, 0)
-    mask_draw = ImageDraw.Draw(allowed_mask)
-    for box in args.allow_box:
-        mask_draw.rectangle(box, fill=255)
+    difference = ImageChops.difference(text_image, no_text_image)
+    draw = ImageDraw.Draw(difference)
+    for left, top, right, bottom in args.allow_box:
+        # Pillow includes the last pixel. CLI rectangles use width and height.
+        draw.rectangle((left, top, right - 1, bottom - 1), fill=(0, 0, 0, 0))
 
-    outside_mask = ImageChops.invert(allowed_mask)
-    outside_difference = Image.new("RGB", TARGET_SIZE, (0, 0, 0))
-    outside_difference.paste(difference, mask=outside_mask)
-
-    if outside_difference.getbbox() is not None:
+    if any(high for _, high in difference.getextrema()):
         print(
             "Pair validation failed: pixels differ outside the declared text rectangles.",
             file=sys.stderr,

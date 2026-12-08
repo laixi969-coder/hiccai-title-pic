@@ -2,7 +2,7 @@
 
 Use this document as the default style source. Do not look for or require the original reference
 images. When the user supplies a visual reference, follow the reference-mode selector in
-`SKILL.md`. In high-fidelity visual mode, the supplied reference may override composition, palette,
+[the commercial-cover workflow](commercial-cover.md). In high-fidelity visual mode, the supplied reference may override composition, palette,
 lighting, material effects, typography rhythm, signature-device behavior, and copy density. Keep
 the hard delivery, title-fidelity, logo, and factual-claim rules unchanged.
 
