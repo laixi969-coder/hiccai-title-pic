@@ -43,7 +43,7 @@
 - 默认交付一张 PNG。文章和影音作品按发布入口选画幅，交付前将实际缩略图与标题同屏预览。支持明确指定比例、尺寸、无字或同母版有字 / 无字两版。
 - 提供成片或原件时，优先从材料提取适合裁切的静帧或文档局部。只有标题、剧本或歌词时，也可以制作概念封面。
 - 商业提案沿用完整标题、产品像素保护、视觉参考库和情绪板流程。详细规范见[商业提案](references/commercial-cover.md)、[视觉体系](references/visual-system.md)和[感知层](references/perceptual.md)。
-- [内容封面](references/editorial-cover.md)和[影音封面](references/audiovisual-cover.md)说明了各类素材的取舍和工作画幅。入口预览用于检查可读性和裁切；具体投放模板优先。
+- [内容封面](references/editorial-cover.md)和[影音封面](references/audiovisual-cover.md)分别说明选图、文案与小图返工。已定稿的封面改尺寸会保留原文和人物；明确要求为多个入口创作时，从同一份源素材分别布局。预览脚本的 `--crop 1 1` 模拟中心方裁，`--alternate square.png` 展示独立排出的第二版，两者可并排比较。`--thumb-width` 可调整小图查看宽度。
 
 ## 安装
 
