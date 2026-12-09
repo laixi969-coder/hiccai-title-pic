@@ -3,7 +3,7 @@
 Use this document as the default style source. Do not look for or require the original reference
 images. When the user supplies a visual reference, follow the reference-mode selector in
 [the commercial-cover workflow](commercial-cover.md). In high-fidelity visual mode, the supplied reference may override composition, palette,
-lighting, material effects, typography rhythm, signature-device behavior, and copy density. Keep
+lighting, material effects, typography rhythm and signature-device behavior. Keep
 the hard delivery, title-fidelity, logo, and factual-claim rules unchanged.
 
 When a user supplies an actual product image, the locked-product rule overrides the visual
@@ -34,14 +34,14 @@ Every cover should have:
   moment;
 - oversized display typography that acts as part of the composition rather than a label placed on
   top;
-- a large, saturated color field derived from the brand or category;
+- a scene with one dominant palette carried by visible subject matter, surfaces and light;
 - one adaptive high-contrast title color selected from pure white, warm off-white/cream, or
   near-black according to the dominant field and brand mood;
 - no more than one or two auxiliary colors;
 - strong foreground/background overlap, controlled depth, and intentional cropping;
 - crisp advertising photography or a comparably polished chosen medium;
 - confident negative space and a small number of supporting elements;
-- sparse perimeter microcopy that gives the frame an editorial coordinate system;
+- a single main headline positioned within the visual scene;
 - immediate readability at presentation-cover scale.
 
 The result should feel like a campaign launch visual, packaging advertisement, or brand hero
@@ -86,7 +86,7 @@ Support the move with typography and lighting. Do not stack several tricks.
 
 Build:
 
-1. a background atmosphere or color field;
+1. a background with identifiable space, light, material or scene detail;
 2. a graphic and typographic middle layer;
 3. a photographic or rendered hero foreground.
 
@@ -127,7 +127,7 @@ Typography:
 
 - permit a refined serif, display Song-style Chinese form, or restrained calligraphic character;
 - retain large scale and high contrast;
-- keep subtitle copy small and aligned with the main title block.
+- use the negative space to carry a single main title.
 
 ### B. Central monumental hero
 
@@ -150,7 +150,7 @@ Typography:
 
 - use heavy geometric sans, condensed display sans, or block-style Chinese characters;
 - make the title wide and forceful without turning it into one evenly sized rectangle;
-- keep small copy to the lower corners or beside the hero.
+- reserve clear space around the main title.
 
 ### C. Hand interaction and experience
 
@@ -165,7 +165,7 @@ Structure:
 - use one or two hands to create a clear action and a triangular or diagonal composition;
 - keep the product/package as the most important object;
 - allow a supporting glass, ingredient, or utensil only when it clarifies the experience;
-- use oversized background lettering and a subtle diagonal or two-color field;
+- use the main title and a directional gesture within the photographed setting;
 - match hand, product, and environment lighting.
 
 Typography:
@@ -193,8 +193,7 @@ Structure:
 Typography:
 
 - use bold display Chinese or a contemporary sans;
-- curved microcopy may frame the head or action;
-- prevent decorative text from competing with the main title.
+- align the main title to the subject’s gaze or gesture while keeping the face clear.
 
 ## 4. Selection priority
 
@@ -213,7 +212,7 @@ Do not explain the choice before generation unless the user asks afterward.
 
 Color is adaptive; neither red nor cream typography is mandatory.
 
-- Use one brand-led or category-led dominant background color across most of the canvas.
+- Carry a brand-led or category-led palette through lighting, material or environment. Keep the background visibly connected to the subject.
 - Select the title color only after setting the dominant field and subject lighting. Do not use
   warm cream as an automatic house style.
 - Prefer pure white for cool blue, cyan, violet, black, metallic, icy, technology, automotive,
@@ -227,8 +226,7 @@ Color is adaptive; neither red nor cream typography is mandatory.
 - Keep the title color consistent within the main title. Create hierarchy through scale, weight,
   spacing, and overlap rather than arbitrarily mixing white and cream.
 - Add one or two accents drawn from the product, packaging, ingredient, or a complementary hue.
-- Allow a two-field split only for the hand-interaction type or when the brand clearly uses two
-  dominant colors.
+- Where two hues meet, derive the edge from the scene or material instead of reserving a flat panel for copy.
 - Keep color saturated and deliberate. Avoid rainbow palettes, weak pastel template styling, and
   unrelated gradients.
 - When official brand colors are unavailable, select a plausible category palette but never call it
@@ -278,23 +276,7 @@ Main title:
 - permit partial overlap by the hero only when the title remains unambiguously readable;
 - make it one of the two strongest elements, alongside the hero subject.
 
-Perimeter microcopy is present by default:
-
-- use 2-4 short clusters distributed across different edge zones rather than one subtitle block;
-- build the exact strings from supplied information before generation;
-- draw from an available year, season, neutral category descriptor, proposal type, or concise
-  English translation such as `SUMMER CAMPAIGN`, `BRAND MARKETING`, or `MARKETING PLAYBOOK`;
-- keep each cluster to at most 12 Chinese characters or 2-4 English words;
-- use small condensed sans or tracked uppercase lettering with high contrast;
-- allow at most one vertical cluster; align another cluster to the signature curve, diagonal, or
-  crop when useful;
-- keep a consistent inset from the canvas edge so no cluster is cut during 16:9 normalization;
-- add only sparse hairlines, dots, slashes, or sequence markers when they support alignment;
-- keep every cluster visibly subordinate to the title and hero;
-- omit perimeter copy only when the user explicitly asks for minimalism or main-title-only output;
-- never repeat the entire title, fabricate a brand slogan, imitate a logo, or imply unsupported
-  facts;
-- prefer omission over gibberish or paragraph-like filler.
+Default to the main title alone. Add auxiliary copy only when the user or a supplied delivery brief explicitly requires it. Preserve lettering physically present on a locked product.
 
 Logo:
 
@@ -416,10 +398,8 @@ Before delivery, inspect without silently regenerating:
 - Are background, graphic/type, and hero layers visibly connected?
 - Is there controlled asymmetry, scale contrast, and deliberate breathing room?
 - Is the main title reproduced verbatim and still readable?
-- If designed typography was requested, is its visual operation visibly derived from the product
-  rather than a generic font swap, while remaining readable?
-- Are 2-4 concise perimeter-copy clusters present by default and clearly subordinate?
-- Is every auxiliary phrase neutral, relevant, and free of unsupported claims?
+- Does the title’s weight, spacing or shape relate to this subject and stay legible at thumbnail size?
+- Can a phone viewer read the single main title at a glance? Is every extra line explicitly required?
 - Is any overlap controlled rather than accidental?
 - Does the palette follow one dominant field, one context-appropriate high-contrast title color,
   and at most two accents?

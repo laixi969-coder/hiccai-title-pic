@@ -20,7 +20,7 @@ Hard contract and title fidelity > explicit user instructions > mood/perceptual 
 default visual system.
 
 A mood brief may shape the design concept, palette temperature and field choice, typography
-character, finish texture, composition family, and perimeter-copy tone. It may **never**:
+character, finish texture, composition family, and the rhythm of the single main headline. It may **never**:
 
 - alter, reorder, or paraphrase the exact main title;
 - introduce a logo, near-logo, or wordmark the user did not supply;

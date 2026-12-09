@@ -134,10 +134,9 @@ Choose one mode before building the prompt. Follow an explicit user instruction 
    - Also use automatically when the reference is already a polished key visual, matches the
      requested category and medium, and can accommodate the exact title in 16:9.
    - Preserve the reference's composition axis, camera/framing, dominant palette, lighting,
-     material/effects, depth relationships, typography rhythm, and copy density as closely as the
+     material/effects, depth relationships, and typography rhythm as closely as the
      new subject and title allow.
-   - Let the reference override this skill's default composition type, pure-color field,
-     signature-device behavior, and perimeter-copy density when fidelity requires it.
+   - Let the reference override this skill's default composition type, lighting and signature-device behavior. Keep the one-headline default even when the reference has captions.
 3. **Hybrid mode**
    - Use when the same image supplies recognizable product identity and strong relevant art
      direction.
@@ -176,7 +175,7 @@ Use this mode only when the user asks for both versions.
 
 - Build one visual master so the product, background, lighting, crop, color, and graphic device are
   identical in both files.
-- Generate version A first with the exact title, approved perimeter copy, subject, and scene
+- Generate version A first with the exact title, any explicitly required copy, subject, and scene
   integrated together in the same image-generation pass.
 - Normalize version A once to 1920x1080, duplicate that completed text master byte-for-byte, and
   remove only the generated cover title, subtitle, perimeter copy, and decorative typography from
@@ -211,14 +210,14 @@ Signature device: <one distinctive spatial or graphic move>
 Subject: <one hero subject>
 Style/medium: <confirmed or default medium>
 Composition/framing: <one selected composition type>
-Layering: <background atmosphere, graphic/type middle layer, hero foreground>
+Layering: <scene, physical material and light, main title, hero foreground>
 Lighting/mood: <commercial key-visual lighting and tone>
 Finish texture: <clean | subtle fine grain | soft atmospheric haze | grain + restrained halation>
 Color palette: <brand-adaptive dominant field, adaptive high-contrast title color, 1-2 accents>
 Typography: <asymmetric display-title rhythm with 2-3 scale tiers>
 Typography concept: <one product-derived, legible letterform operation>
 Text (verbatim): "<exact main title>"
-Perimeter copy: <2-4 short auxiliary text clusters with exact strings and positions>
+Additional copy: <none by default; only verbatim user-required copy>
 Constraints: <logo policy, title fidelity, readability, single-cover contract>
 Avoid: <visual and factual failure modes>
 ```
@@ -254,17 +253,7 @@ Apply these prompt rules:
 - When generating multiple covers, create a small typography matrix first: one exact title and one
   different product-derived type gesture per cover. Reuse the hard constraints, not the same font
   treatment.
-- Add 2-4 short perimeter-copy clusters by default unless the user explicitly requests a minimal or
-  text-only-main-title cover. In high-fidelity visual mode, match the reference's copy density:
-  reduce or omit perimeter copy when adding it would weaken fidelity. Use microcopy to create edge
-  rhythm and a coordinate-system feel, not to explain the whole proposal.
-- Write each perimeter string before calling the image tool and quote it verbatim in the prompt.
-  Use only neutral words derived from the supplied theme: an available year or season, a short
-  category descriptor, or a concise English phrase such as `SUMMER CAMPAIGN` or
-  `MARKETING PLAYBOOK`. Do not invent brand claims.
-- Keep each cluster to at most 12 Chinese characters or 2-4 English words. Place them across 2-4
-  different edge zones; allow at most one vertical cluster. Keep them visibly subordinate to the
-  title and aligned with the signature device.
+- Design for a single main title, with no added subtitle, edge labels or decorative metadata by default. Keep required source marks on locked assets. Set the title in natural negative space within the scene; avoid flat title panels. Review it at phone-thumbnail size before handoff.
 - Infer the dominant color from supplied brand assets or explicit brand information. Otherwise
   choose a category-appropriate dominant color without claiming it is an official brand color.
 - Choose the title color from pure white, warm off-white/cream, or near-black only after the
@@ -343,7 +332,7 @@ Apply these prompt rules:
 
    Do not deliver the pair unless the script confirms pixel identity everywhere outside those text
    rectangles.
-8. Render the final image or pair inline and report the saved path(s). Mention a title error or other material
+8. Open a mobile thumbnail of the completed cover and check the main title against the image. If a separate publication title is supplied, preview both together. Render the final image or pair inline and report the saved path(s). Mention a title error or other material
    issue plainly, include official source URLs when web research was used, but wait for the user to
    request another generation.
 

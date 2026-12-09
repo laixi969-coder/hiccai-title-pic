@@ -30,7 +30,7 @@ Classify every candidate before using it:
 | Key visual / campaign cover | Primary evidence for composition, subject scale, palette, and title behavior. |
 | Editorial collage / poster | Primary evidence for cutout, modular image rhythm, display type, and graphic texture. |
 | Immersive scene / stage | Primary evidence for aperture, spotlight, silhouette, depth, and sparse copy. |
-| Brand-system sequence | Secondary evidence for framing lines, edge labels, repeated marks, and series rhythm. |
+| Brand-system sequence | Secondary evidence for framing lines, repeating visual forms and series rhythm. |
 | Data slide / UI / web page | Do not transfer charts, cards, dashboards, or interface chrome to a cover. Borrow only spacing or contrast when explicitly relevant. |
 | Social post / vertical template / long deck strip | Use only for subject treatment or editorial tone; do not copy the page structure into a 16:9 cover. |
 
@@ -46,7 +46,7 @@ For the selected set, record only:
 - dominant field, title contrast, and accent count;
 - one graphic device such as a frame, aperture, cutout, color split, oversized crop, filmstrip, or
   repeated mark;
-- copy density and edge rhythm;
+- placement of the main title and how much space surrounds it;
 - lighting, grain, haze, halation, or sharpness treatment.
 
 Choose one dominant visual family and at most two supporting cues. Keep the reference's art
@@ -70,7 +70,7 @@ These families recur across strong campaign, editorial, and presentation referen
 - **Duotone campaign field:** use one dominant hue with one high-contrast accent and a cutout,
   silhouette, or material detail. Use for sports, streetwear, and bold brand campaigns. Do not add
   an unrelated rainbow palette or default gradient.
-- **Brand-system frame / sequence:** use a restrained edge line, crop mark, small label, or repeated
+- **Brand-system frame / sequence:** use a restrained edge line, crop mark, or repeated
   product-derived form to create a series rhythm. Use as a supporting system, not as UI cards or a
   decorative border around every side.
 
